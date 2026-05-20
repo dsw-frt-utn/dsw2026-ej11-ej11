@@ -119,7 +119,7 @@ internal class Ejemplos
         casoDictionary.AgregarAlumno(new Alumno(60600, "Pedro", 7.2));
 
         // Listar por consola los alumnos
-        Console.WriteLine("\nAlumnos en el diccionario:\n");
+        Console.WriteLine("Alumnos en el diccionario:\n");
         foreach (var item in casoDictionary.ObtenerAlumnos())
         {
             Console.WriteLine($"ID: {item.Key}, Nombre: {item.Value.Nombre}, Promedio: {item.Value.Promedio}");
@@ -135,6 +135,7 @@ internal class Ejemplos
 
         if (alumnoBuscado != null)
         {
+            System.Threading.Thread.Sleep(500);
             Console.WriteLine(alumnoBuscado);
         }
 
