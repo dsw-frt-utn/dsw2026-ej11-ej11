@@ -1,5 +1,6 @@
 ﻿using Dsw2026Ej11.Collections;
 using Dsw2026Ej11.Domain;
+using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 
 namespace Dsw2026Ej11.Tests;
@@ -178,6 +179,103 @@ internal class Ejemplos
     //Realizar una llamada a cada método definido en CasoLinq y mostar por consola según corresponda
     public static void EjemploLinq()
     {
+        CasoLinq casoLinq = new CasoLinq();
 
+        // 1. Obtener el primer libro
+        Console.WriteLine("Obtener el primer libro:");
+        System.Threading.Thread.Sleep(500);
+        Libro primerLibro = casoLinq.GetPrimero();
+        Console.WriteLine($"ID: {primerLibro.Id}, Título: {primerLibro.Titulo}, Precio: {primerLibro.Precio:C}");
+        
+        System.Threading.Thread.Sleep(1000);
+
+        // 2. Obtener el último libro
+        Console.WriteLine("\nObtener el último libro:");
+        System.Threading.Thread.Sleep(500);
+        Libro ultimoLibro = casoLinq.GetUltimo();
+        Console.WriteLine($"ID: {ultimoLibro.Id}, Título: {ultimoLibro.Titulo}, Precio: {ultimoLibro.Precio:C}");
+
+        Console.WriteLine("\nPresione una tecla para continuar...");
+        Console.ReadKey();
+
+        // 3. Obtener el total de precios
+        Console.Clear();
+        Console.WriteLine("Obtener el total de precios:");
+        System.Threading.Thread.Sleep(500);
+        decimal totalPrecios = casoLinq.GetTotalPrecios();
+        Console.WriteLine($"Total de precios: {totalPrecios:C}");
+
+        // 4. Obtener el promedio de precios
+        System.Threading.Thread.Sleep(1000);
+        Console.WriteLine("\nObtener el promedio de precios:");
+        System.Threading.Thread.Sleep(500);
+        decimal promedioPrecios = casoLinq.GetPromedioPrecios();
+        Console.WriteLine($"Promedio de precios: {promedioPrecios:C}");
+
+        Console.WriteLine("\nPresione una tecla para continuar...");
+        Console.ReadKey();
+
+        // 5. Obtener la lista de libros con ID > 15
+        Console.Clear();
+        Console.WriteLine("Obtener la lista de libros con ID > 15:\n");
+        System.Threading.Thread.Sleep(500);
+        foreach (var libro in casoLinq.GetListById())
+        {
+            Console.WriteLine(libro);
+        }
+
+        Console.WriteLine("\nPresione una tecla para continuar...");
+        Console.ReadKey();
+
+        // 6. Obtener una lista de cada libro con su título y precio en formato moneda
+        Console.Clear();
+        Console.WriteLine("Obtener una lista de cada libro con su título y precio en formato moneda:\n");
+        System.Threading.Thread.Sleep(500);
+        foreach (var titulo in casoLinq.GetLibros())
+        {
+            Console.WriteLine(titulo);
+        }
+
+        Console.WriteLine("\nPresione una tecla para continuar...");
+        Console.ReadKey();
+
+        // 7. Obtener el libro con el mayor precio
+        Console.Clear();
+        Console.WriteLine("Obtener el libro con el mayor precio:");
+        System.Threading.Thread.Sleep(500);
+        Libro libroMayorPrecio = casoLinq.GetMayorPrecio();
+        Console.WriteLine($"ID: {libroMayorPrecio.Id}, Título: {libroMayorPrecio.Titulo}, Precio: {libroMayorPrecio.Precio:C}");
+
+        // 8. Obtener el libro con el menor precio
+        System.Threading.Thread.Sleep(1000);
+        Console.WriteLine("\nObtener el libro con el menor precio:");
+        System.Threading.Thread.Sleep(500);
+        Libro libroMenorPrecio = casoLinq.GetMenorPrecio();
+        Console.WriteLine($"ID: {libroMenorPrecio.Id}, Título: {libroMenorPrecio.Titulo}, Precio: {libroMenorPrecio.Precio:C}");
+
+        Console.WriteLine("\nPresione una tecla para continuar...");
+        Console.ReadKey();
+
+        // 9. Obtener una lista de libros con precio mayor al promedio
+        Console.Clear();
+        Console.WriteLine("Obtener una lista de libros con precio mayor al promedio:\n");
+        System.Threading.Thread.Sleep(500); 
+        foreach(var libro in casoLinq.GetMayorPromedio())
+        {
+            Console.WriteLine(libro);
+        }
+
+        Console.WriteLine("\nPresione una tecla para continuar...");
+        Console.ReadKey();
+
+        //10. Obtener los libros ordenados por título de forma descendente
+        Console.Clear();
+        Console.WriteLine("Obtener los libros ordenados por título de forma descendente:\n");
+        System.Threading.Thread.Sleep(500);
+        foreach(var libro in casoLinq.GetLibrosOrdenados())
+        {
+            Console.WriteLine(libro);
+        }
+        System.Threading.Thread.Sleep(500);
     }
 }
