@@ -14,6 +14,78 @@
  * 10. Obtener los libros ordenados por título de forma descendente
  * En todos los casos debe aplicarse LINQ
  */
+
+using System;
+using System.Collections.Generic;
+using System.Linq; 
+
+public class Libro
+{
+    public int Id { get; set; }
+    public string Titulo { get; set; }
+    public decimal Precio { get; set; }
+}
+
 public class CasoLinq
 {
+    private List<Libro> _libros = new List<Libro>();
+
+    public CasoLinq(List<Libro> libros)
+    {
+        _libros = libros;
+    }
+
+    public Libro GetPrimero()
+    {
+        return _libros.FirstOrDefault();
+    }
+
+    public Libro GetUltimo()
+    {
+        return _libros.LastOrDefault();
+    }
+
+    public decimal GetTotalPrecios()
+    {
+        return _libros.Sum(libro => libro.Precio);
+    }
+
+    public decimal GetPromedioPrecios()
+    {
+        if (!_libros.Any()) return 0;
+
+        return _libros.Average(libro => libro.Precio);
+    }
+
+    public List<Libro> GetListById()
+    {
+        return _libros.Where(libro => libro.Id > 15).ToList();
+    }
+
+    public List<string> GetLibros()
+    {
+        
+        return _libros.Select(libro => $"{libro.Titulo} - {libro.Precio:C}").ToList();
+    }
+
+    public Libro GetMayorPrecio()
+    {
+        return _libros.MaxBy(libro => libro.Precio);
+    }
+
+    public Libro GetMenorPrecio()
+    {
+        return _libros.MinBy(libro => libro.Precio);
+    }
+
+    public List<Libro> GetMayorPromedio()
+    {
+        decimal promedio = GetPromedioPrecios();
+        return _libros.Where(libro => libro.Precio > promedio).ToList();
+    }
+
+    public List<Libro> GetLibrosOrdenadosPorTituloDesc()
+    {
+        return _libros.OrderByDescending(libro => libro.Titulo).ToList();
+    }
 }
