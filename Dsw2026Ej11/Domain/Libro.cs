@@ -12,7 +12,7 @@ public class Libro
         Titulo = titulo;
         Precio = precio;
     }
-
+    public override string ToString() => $"{Id} - {Titulo} - {Precio:C}";
     public static List<Libro> CrearLista()
     {
         return new List<Libro>

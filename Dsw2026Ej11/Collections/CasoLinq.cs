@@ -1,4 +1,6 @@
-﻿namespace Dsw2026Ej11.Collections;
+﻿using Dsw2026Ej11.Domain;
+
+namespace Dsw2026Ej11.Collections;
 
 /*
  * Para cada punto crear un método que permita:
@@ -14,6 +16,52 @@
  * 10. Obtener los libros ordenados por título de forma descendente
  * En todos los casos debe aplicarse LINQ
  */
-public class CasoLinq
-{
-}
+
+    public class CasoLinq
+    {
+        private readonly List<Libro> _libros = Libro.CrearLista();
+
+        // 1)
+        public Libro GetPrimero() =>
+            _libros.First();
+
+        // 2)
+        public Libro GetUltimo() =>
+            _libros.Last();
+
+        // 3)
+        public decimal GetTotalPrecios() =>
+            _libros.Sum(l => l.Precio);
+
+        // 4)
+        public double GetPromedioPrecios() =>
+            (double)_libros.Average(l => l.Precio);
+
+        // 5)
+        public List<Libro> GetListById() =>
+            _libros.Where(l => l.Id > 15).ToList();
+
+        // 6)
+        public List<string> GetLibros() =>
+            _libros.Select(l => $"{l.Titulo} - {l.Precio:C}").ToList();
+
+        // 7)
+        public Libro GetMayorPrecio() =>
+            _libros.MaxBy(l => l.Precio)!;
+
+        // 8)
+        public Libro GetMenorPrecio() =>
+            _libros.MinBy(l => l.Precio)!;
+
+        // 9)
+        public List<Libro> GetMayorPromedio()
+        {
+            var promedio = _libros.Average(l => l.Precio);
+            return _libros.Where(l => l.Precio > promedio).ToList();
+        }
+
+        // 10)
+        public List<Libro> GetOrdenadosPorTituloDesc() =>
+            _libros.OrderByDescending(l => l.Titulo).ToList();
+    }
+
